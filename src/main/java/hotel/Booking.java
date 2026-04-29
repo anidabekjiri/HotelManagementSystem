@@ -1,8 +1,9 @@
 package hotel;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
-public class Booking {
+public class Booking implements Chargeable {
 
     private String bookingId;
     private Room room;
@@ -26,6 +27,18 @@ public class Booking {
     public LocalDate getCheckInDate() { return checkInDate; }
     public LocalDate getCheckOutDate() { return checkOutDate; }
 
+    // Calculate total cost (nights x nightly rate)
+    public double calculateTotalCost() {
+        long nights = ChronoUnit.DAYS.between(checkInDate, checkOutDate);
+        return nights * room.getNightlyRate();
+    }
+
+    // Chargeable interface method
+    @Override
+    public double getCost() {
+        return calculateTotalCost();
+    }
+
     @Override
     public String toString() {
         return "Booking{" +
@@ -34,6 +47,7 @@ public class Booking {
                 ", guest=" + guest.getFullName() +
                 ", checkIn=" + checkInDate +
                 ", checkOut=" + checkOutDate +
+                ", totalCost=" + calculateTotalCost() +
                 '}';
     }
 }

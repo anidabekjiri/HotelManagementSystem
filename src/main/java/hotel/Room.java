@@ -1,8 +1,9 @@
 package hotel;
 
+import java.time.LocalDate;
 import java.util.Objects;
 
-public class Room {
+public class Room implements Bookable {
 
     private int roomId;
     private String type;
@@ -34,6 +35,17 @@ public class Room {
     // Setter for availability
     public void setAvailable(boolean available) {
         this.available = available;
+    }
+
+    // Bookable interface methods
+    @Override
+    public boolean isBookedForDates(LocalDate checkIn, LocalDate checkOut) {
+        return !available;
+    }
+
+    @Override
+    public void markAsBooked() {
+        this.available = false;
     }
 
     @Override

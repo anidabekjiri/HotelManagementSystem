@@ -8,17 +8,31 @@ public class Hotel {
     private String name;
     private List<Room> rooms;
     private List<Booking> bookings;
+    private List<HotelService> services;
+    private List<Staff> staff;
 
     // Constructor
     public Hotel(String name) {
         this.name = name;
         this.rooms = new ArrayList<>();
         this.bookings = new ArrayList<>();
+        this.services = new ArrayList<>();
+        this.staff = new ArrayList<>();
     }
 
-    // Add a room to the hotel
+    // Add a room
     public void addRoom(Room room) {
         rooms.add(room);
+    }
+
+    // Add a service
+    public void addService(HotelService service) {
+        services.add(service);
+    }
+
+    // Add staff
+    public void addStaff(Staff staffMember) {
+        staff.add(staffMember);
     }
 
     // Make a booking
@@ -45,6 +59,15 @@ public class Hotel {
         System.out.println("Booking " + bookingId + " not found.");
     }
 
+    // Calculate total charges for any Chargeable items
+    public double calculateTotalCharges(List<Chargeable> items) {
+        double total = 0;
+        for (Chargeable item : items) {
+            total += item.getCost();
+        }
+        return total;
+    }
+
     // Display all rooms
     public void displayRooms() {
         System.out.println("--- Rooms in " + name + " ---");
@@ -58,6 +81,22 @@ public class Hotel {
         System.out.println("--- Bookings in " + name + " ---");
         for (Booking booking : bookings) {
             System.out.println(booking);
+        }
+    }
+
+    // Display all services
+    public void displayServices() {
+        System.out.println("--- Services in " + name + " ---");
+        for (HotelService service : services) {
+            System.out.println(service);
+        }
+    }
+
+    // Display all staff
+    public void displayStaff() {
+        System.out.println("--- Staff in " + name + " ---");
+        for (Staff staffMember : staff) {
+            System.out.println(staffMember);
         }
     }
 }
