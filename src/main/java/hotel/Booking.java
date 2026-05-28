@@ -1,8 +1,10 @@
 package hotel;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
-public class Booking {
+// HW2: Booking now implements Chargeable
+public class Booking implements Chargeable {
 
     private String bookingId;
     private Room room;
@@ -10,21 +12,26 @@ public class Booking {
     private LocalDate checkInDate;
     private LocalDate checkOutDate;
 
-    // Constructor
     public Booking(String bookingId, Room room, Guest guest, LocalDate checkInDate, LocalDate checkOutDate) {
-        this.bookingId = bookingId;
-        this.room = room;
-        this.guest = guest;
-        this.checkInDate = checkInDate;
+        this.bookingId    = bookingId;
+        this.room         = room;
+        this.guest        = guest;
+        this.checkInDate  = checkInDate;
         this.checkOutDate = checkOutDate;
     }
 
-    // Getters
-    public String getBookingId() { return bookingId; }
-    public Room getRoom() { return room; }
-    public Guest getGuest() { return guest; }
-    public LocalDate getCheckInDate() { return checkInDate; }
-    public LocalDate getCheckOutDate() { return checkOutDate; }
+    // ── Chargeable interface (HW2) ───────────────────────────────────────────
+    @Override
+    public double calculateCost() {
+        long nights = ChronoUnit.DAYS.between(checkInDate, checkOutDate);
+        return nights * room.getNightlyRate();
+    }
+
+    public String getBookingId()        { return bookingId; }
+    public Room getRoom()               { return room; }
+    public Guest getGuest()             { return guest; }
+    public LocalDate getCheckInDate()   { return checkInDate; }
+    public LocalDate getCheckOutDate()  { return checkOutDate; }
 
     @Override
     public String toString() {
@@ -34,6 +41,7 @@ public class Booking {
                 ", guest=" + guest.getFullName() +
                 ", checkIn=" + checkInDate +
                 ", checkOut=" + checkOutDate +
+                ", cost=$" + calculateCost() +
                 '}';
     }
 }
